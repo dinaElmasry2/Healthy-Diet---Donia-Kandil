@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة التغذية</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@ttskch/select2-bootstrap4-theme@1.5.2/dist/select2-bootstrap4.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>حاسبة التغذية اليومية</h1>
+        <div class="form-section row">
+            <div class="form-group col-md-4 col-12">
+                <label for="food-select">اختر الطعام:</label>
+                <select id="food-select">
+                    <option value="">اختر الصنف</option>
+                </select>
+            </div>
+            <div class="form-group col-md-4 col-12">
+                <label for="grams">الكمية (غرام):</label>
+                <input type="number" id="grams" min="1" placeholder="100">
+            </div>
+            <div class="form-group col-md-4 col-12">
+                <label for="meal-type">نوع الوجبة:</label>
+                <select id="meal-type">
+                    <option value="فطار">فطار</option>
+                    <option value="غدا">غدا</option>
+                    <option value="عشا">عشا</option>
+                    <option value="سناك">سناك</option>
+                </select>
+            </div>
+            <div class="form-group col-6">
+                <button id="add-food">إضافة الطعام</button>
+            </div>
+            <div class="form-group col-6">
+                <button id="new-diet" style="background-color: #16ad1e;" disabled>نظام غذائي جديد</button>
+            </div>
+        </div>
+
+        <div id="print-content">
+            <h1>الوصفة الغذائية</h1>
+
+            <div class="patient-info">
+                <div class="doctor-section d-flex justify-content-between align-items-center">
+                    <div>
+                        <p><strong>الدكتورة:</strong> د. دنيا عبد العزيز قنديل</p>
+                    </div>
+                    <div><img class="logo-img" src="./images/logo.jpg" alt="logo"></div>
+                </div>
+                <hr>
+                <div class="patient-details row">
+                    <div class="col-8">
+                        <strong>اسم المريض:</strong>
+                        <span id="print-patient-name">-</span>
+                    </div>
+
+                    <div class="col-4 text-end">
+                        <strong>العمر:</strong>
+                        <span id="print-patient-age">-</span> سنة
+                    </div>
+
+                    <div class="col-8">
+                        <strong>الطول:</strong>
+                        <span id="print-patient-height">-</span> سم
+                    </div>
+
+                    <div class="col-4 text-end">
+                        <strong>التاريخ:</strong>
+                        <span id="print-date">-</span>
+                        |
+                        <span id="print-time">-</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="meals-section">
+                <h2>الوجبات اليومية</h2>
+                <div id="meals-container">
+                    <div class="meal-row">
+                        <div class="meal" data-meal="فطار">
+                            <h3>فطار</h3>
+                            <div class="meal-items"></div>
+                        </div>
+                        <div class="meal" data-meal="غدا">
+                            <h3>غدا</h3>
+                            <div class="meal-items"></div>
+                        </div>
+                    </div>
+                    <div class="meal-row">
+                        <div class="meal" data-meal="عشا">
+                            <h3>عشا</h3>
+                            <div class="meal-items"></div>
+                        </div>
+                        <div class="meal" data-meal="سناك">
+                            <h3>سناك</h3>
+                            <div class="meal-items"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="totals-section">
+                <h2>المجاميع اليومية</h2>
+                <div class="totals-grid">
+                    <div class="total-item">
+                        <span class="label">الماء (مل):</span>
+                        <span class="value" id="total-water">0</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="label">الكالسيوم (مغ):</span>
+                        <span class="value" id="total-ca">0</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="label">الفوسفور (مغ):</span>
+                        <span class="value" id="total-ph">0</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="label">الصوديوم (مغ):</span>
+                        <span class="value" id="total-na">0</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="label">البوتاسيوم (مغ):</span>
+                        <span class="value" id="total-k">0</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="label">السعرات الحرارية:</span>
+                        <span class="value" style="color: red;" id="total-kcal">0</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="label">الدهون (غ):</span>
+                        <span class="value" style="color: red;" id="total-fat">0</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="label">الكربوهيدرات (غ):</span>
+                        <span class="value" style="color: red;" id="total-cho">0</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="label">البروتين (غ):</span>
+                        <span class="value" style="color: red;" id="total-pro">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button id="print-prescription">طباعة الوصفة الغذائية</button>
+    </div>
+
+    <!-- Modal for Patient Details -->
+    <div id="patient-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>أدخل بيانات المريض قبل الطباعة</h2>
+            <form id="patient-form">
+                <div class="form-group">
+                    <label for="patient-name">اسم المريض:</label>
+                    <input type="text" id="patient-name" required minlength="2" maxlength="50">
+                    <span class="error-message" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="patient-age">العمر:</label>
+                    <input type="number" id="patient-age" min="1" max="120" required>
+                    <span class="error-message" id="age-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="patient-height">الطول (سم):</label>
+                    <input type="number" id="patient-height" min="50" max="250" required>
+                    <span class="error-message" id="height-error"></span>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" id="cancel-btn" class="cancel-btn">إلغاء</button>
+                    <button type="submit" class="confirm-btn">تأكيد وطباعة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
